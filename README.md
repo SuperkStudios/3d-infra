@@ -33,3 +33,22 @@ The production bundle is written to `dist/`. Serve it over HTTP with a static se
 ## Scope and limitations
 
 This is an initial in-memory sandbox, clearly marked with simulated data. It has no backend, credentials, production monitoring, real request execution, cloud integration or deployment. Refresh resets all changes. Region names, request rates, latencies, health probes and events are illustrative. Request completion latency is a sample result, not measured or aggregated telemetry. Palette additions use automatic placement; arbitrary dragging, wiring, deletion, persistence, export and collaboration are not implemented. Large diagrams are not optimized and may need zooming out. Labels move or hide when they cannot fit without covering another label or device; the scene list always remains available for selection. The 3D view needs a WebGL-capable browser; if unavailable, a message appears and the accessible scene list and simulation controls remain usable. Full screen-reader access to the 3D geometry is not provided. The UI adapts to narrow screens using stacked panels.
+
+## Verify hybrid TLS on a deployment
+
+Relay's static hosting provider, CDN or reverse proxy terminates browser TLS.
+Use a host that offers TLS 1.3 with the hybrid group `X25519MLKEM768`.
+Keep the host's normal certificate verification and supported classical groups
+for older browsers. If the CDN connects to a separate HTTPS origin, qualify
+that connection independently.
+
+From a machine running a supported Node release linked with OpenSSL 3.5 or
+later, check the hosted origin with the exact deployment hostname:
+
+```sh
+npm run check:hybrid-tls -- https://relay.example.org
+```
+
+The check offers only `X25519MLKEM768` and requires a valid certificate for the
+hostname. It exits with an error if the host lacks hybrid support. The build
+and local Vite workflow have the same runtime requirements as before.
